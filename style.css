@@ -1,0 +1,15 @@
+/* #inspection-box {
+    position: absolute;
+    width: 200px;
+    height: 120px;
+    border: 3px dashed red;
+    background: rgba(255,0,0,0.1);
+    pointer-events: none;
+    z-index: 999999;
+}
+     */
+
+.broken-ui-highlight {
+    outline: 4px solid red !important;
+    background-color: rgba(255, 0, 0, 0.1) !important;
+}

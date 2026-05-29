@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>不具合レイアウト テストページ</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background: #f4f4f4;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #222;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            height: 600px;
+        }
+
+        .content {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            position: relative;
+            min-height: 800px;
+        }
+
+        /* 意図的に壊したコンポーネント */
+        .floating-widget {
+            position: absolute;
+            top: -120px;
+            left: 85%;
+            width: 350px;
+            height: 220px;
+            background: crimson;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            transform: rotate(8deg);
+            z-index: 9999;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .floating-widget button {
+            margin-top: 20px;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #e8e8e8;
+            padding: 30px;
+            border-radius: 10px;
+            height: 140px;
+        }
+
+        /* もう一つの意図的な不具合 */
+        .chat-popup {
+            position: fixed;
+            bottom: -40px;
+            right: -80px;
+            width: 300px;
+            background: #222;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            opacity: 0.9;
+        }
+
+        footer {
+            margin-top: 50px;
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* 壊れたフッターバッジ */
+        .footer-badge {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            margin-left: 300px;
+            background: orange;
+            padding: 20px;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>壊れたUIデモページ</h1>
+    </header>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>サイドバー</h3>
+            <p>このパネルは正常です。</p>
+        </div>
+
+        <div class="content">
+            <div class="floating-widget">
+                <h2>壊れたウィジェット</h2>
+                <p>このコンポーネントは意図的に配置がずれています。</p>
+                <button>クリック</button>
+            </div>
+
+            <h2>メインコンテンツ</h2>
+            <p>検査ツールを使って配置の問題を見つけてください。</p>
+
+            <div class="card-grid">
+                <div class="card">カード 1</div>
+                <div class="card">カード 2</div>
+                <div class="card">カード 3</div>
+                <div class="card">カード 4</div>
+                <div class="card">カード 5</div>
+                <div class="card">カード 6</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-popup">
+        <h4>サポートチャット</h4>
+        <p>このポップアップは意図的に画面外に切れています。</p>
+    </div>
+
+    <footer>
+        <div class="footer-badge">バグ</div>
+        <p>フッターの内容がここに入ります。</p>
+    </footer>
+
+</body>
+
+</html>

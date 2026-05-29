@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>インスペクターツール</title>
+
+  <style>
+    body {
+      width: 240px;
+      padding: 12px;
+      font-family: sans-serif;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background: #f7f7f7;
+    }
+
+    #capture-region {
+      background: #111;
+      color: white;
+      border: none;
+    }
+
+    #count {
+      font-size: 13px;
+      color: #555;
+      margin: 4px 0 10px;
+    }
+
+    #clear {
+      background: white;
+      color: #b00;
+      border: 1px solid #e3b3b3;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="capture-region">範囲を選択して撮影</button>
+
+  <div id="count">保存済みレポート: 0 件</div>
+
+  <button id="export-excel">Excelに書き出す</button>
+  <button id="clear">履歴をクリア</button>
+
+  <script src="libs/xlsx.full.min.js"></script>
+  <script src="popup.js"></script>
+
+</body>
+
+</html>
